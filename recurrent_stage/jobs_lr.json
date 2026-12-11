@@ -1,0 +1,130 @@
+[
+ {
+  "run-id": "lr_D4_0.0005",
+  "layout": "0,1,2,3",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.0005,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_U4_0.0005",
+  "layout": "0,0,0,0",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.0005,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_D2_0.0005",
+  "layout": "0,1",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.0005,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_S2_0.0005",
+  "layout": "0,1,0,1",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.0005,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_D4_0.001",
+  "layout": "0,1,2,3",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.001,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_U4_0.001",
+  "layout": "0,0,0,0",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.001,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_D2_0.001",
+  "layout": "0,1",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.001,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_S2_0.001",
+  "layout": "0,1,0,1",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.001,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_D4_0.002",
+  "layout": "0,1,2,3",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.002,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_U4_0.002",
+  "layout": "0,0,0,0",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.002,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_D2_0.002",
+  "layout": "0,1",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.002,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_S2_0.002",
+  "layout": "0,1,0,1",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.002,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_D4_0.004",
+  "layout": "0,1,2,3",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.004,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_U4_0.004",
+  "layout": "0,0,0,0",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.004,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_D2_0.004",
+  "layout": "0,1",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.004,
+  "eval-every": 217
+ },
+ {
+  "run-id": "lr_S2_0.004",
+  "layout": "0,1,0,1",
+  "seed": 0,
+  "steps": 651,
+  "lr": 0.004,
+  "eval-every": 217
+ }
+]
