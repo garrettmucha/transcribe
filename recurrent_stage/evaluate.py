@@ -34,7 +34,7 @@ def main():
     ap.add_argument("--max-windows", type=int, default=0)
     a = ap.parse_args()
     torch.set_num_threads(4)
-    res = Path(a.results); outp = res / f"eval_{a.split}.json"
+    res = Path(a.results); tag = a.prefix + a.split; outp = res / f"eval_{tag}.json"
     if a.split == "test" and outp.exists():
         sys.exit("test split already scored; refusing to re-run (locked)")
     W = np.load(Path(a.data) / f"{a.split}_windows.npy"); A = np.load(Path(a.data) / f"{a.split}_articles.npy")
@@ -55,7 +55,7 @@ def main():
             d = losses[r["run_id"]] - losses[ref]
             r["dnll_vs_D4"] = float(d.mean()); r["dppl_pct"] = float(100 * np.expm1(d.mean()))
             r["dppl_pct_upper95"] = float(100 * np.expm1(boot_upper(d, A))) if r["run_id"] != ref else 0.0
-    np.savez_compressed(res / f"eval_{a.split}_window_nll.npz", **{k: v.astype(np.float32) for k, v in losses.items()})
+    np.savez_compressed(res / f"eval_{tag}_window_nll.npz", **{k: v.astype(np.float32) for k, v in losses.items()})
     outp.write_text(json.dumps({"split": a.split, "windows": int(len(W)), "targets": int(len(W) * 96),
                                 "windows_sha256": hashlib.sha256(W.tobytes()).hexdigest(), "rows": rows}, indent=1))
 
