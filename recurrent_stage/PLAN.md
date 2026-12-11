@@ -69,4 +69,17 @@ and dense arms prefer clearly different rates, in which case each family gets it
 
 ## Amendments
 
-(none yet)
+1. 2026-12-11, after the LR screen, before any main-screen run. Seed-0 dev NLL at 651 steps:
+
+   | arm | 5e-4 | 1e-3 | 2e-3 | 4e-3 |
+   |---|---:|---:|---:|---:|
+   | D4 | 4.639 | 4.332 | **4.170** | 4.357 |
+   | S2 | 4.686 | 4.372 | **4.220** | 4.526 |
+   | U4 | 4.701 | 4.380 | **4.198** | 4.381 |
+   | D2 | 4.707 | 4.382 | 4.217 | **4.117** |
+
+   All 4-call arms (dense and looped) prefer 2e-3; the shallow D2 prefers 4e-3. Main LR = 2e-3
+   for every arm. In addition the shallow controls are also run at 4e-3 (arms D1h, D2h, D3h,
+   D2x2h) and **the better of the two rates per control is the one the looped arms must beat**
+   (this favours the controls). Narrow/low-rank 4-call controls stay at 2e-3 only.
+2. The LR grid was not extended above 4e-3 for D2 (budget); D2's optimum may be higher still.

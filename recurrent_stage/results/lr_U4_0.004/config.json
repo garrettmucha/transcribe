@@ -1,0 +1,23 @@
+{
+ "run_id": "lr_U4_0.004",
+ "layout": "0,0,0,0",
+ "width": 192,
+ "heads": 3,
+ "rank": 0,
+ "step_emb": false,
+ "seed": 0,
+ "steps": 651,
+ "batch": 16,
+ "lr": 0.004,
+ "wd": 0.01,
+ "warmup": 100,
+ "eval_every": 217,
+ "dev_n": 1024,
+ "data": "/tmp/claude-0/s/127236690702/scratchpad/prepared",
+ "out": "results",
+ "threads": 2,
+ "n_coeff": 639552,
+ "block_calls": 4,
+ "torch": "2.7.1+cu126",
+ "targets_per_step": 1536
+}

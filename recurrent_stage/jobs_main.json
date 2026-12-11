@@ -4,42 +4,42 @@
   "layout": "0,1,2,3",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D2_s1",
   "layout": "0,1",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_S2_s1",
   "layout": "0,1,0,1",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_U4_s1",
   "layout": "0,0,0,0",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D1_s1",
   "layout": "0",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_N4a_s1",
   "layout": "0,1,2,3",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001,
+  "lr": 0.002,
   "width": 138
  },
  {
@@ -47,7 +47,7 @@
   "layout": "0,1,2,3",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001,
+  "lr": 0.002,
   "width": 102
  },
  {
@@ -55,71 +55,92 @@
   "layout": "0,1,1,2",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D3_s1",
   "layout": "0,1,2",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_ABBB_s1",
   "layout": "0,1,1,1",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_LR4_s1",
   "layout": "0,1,2,3",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001,
+  "lr": 0.002,
   "rank": 64
+ },
+ {
+  "run-id": "main_D2h_s1",
+  "layout": "0,1",
+  "seed": 1,
+  "steps": 1953,
+  "lr": 0.004
+ },
+ {
+  "run-id": "main_D1h_s1",
+  "layout": "0",
+  "seed": 1,
+  "steps": 1953,
+  "lr": 0.004
+ },
+ {
+  "run-id": "main_D3h_s1",
+  "layout": "0,1,2",
+  "seed": 1,
+  "steps": 1953,
+  "lr": 0.004
  },
  {
   "run-id": "main_D4_s2",
   "layout": "0,1,2,3",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D2_s2",
   "layout": "0,1",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_S2_s2",
   "layout": "0,1,0,1",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_U4_s2",
   "layout": "0,0,0,0",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D1_s2",
   "layout": "0",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_N4a_s2",
   "layout": "0,1,2,3",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001,
+  "lr": 0.002,
   "width": 138
  },
  {
@@ -127,7 +148,7 @@
   "layout": "0,1,2,3",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001,
+  "lr": 0.002,
   "width": 102
  },
  {
@@ -135,71 +156,92 @@
   "layout": "0,1,1,2",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D3_s2",
   "layout": "0,1,2",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_ABBB_s2",
   "layout": "0,1,1,1",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_LR4_s2",
   "layout": "0,1,2,3",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001,
+  "lr": 0.002,
   "rank": 64
+ },
+ {
+  "run-id": "main_D2h_s2",
+  "layout": "0,1",
+  "seed": 2,
+  "steps": 1953,
+  "lr": 0.004
+ },
+ {
+  "run-id": "main_D1h_s2",
+  "layout": "0",
+  "seed": 2,
+  "steps": 1953,
+  "lr": 0.004
+ },
+ {
+  "run-id": "main_D3h_s2",
+  "layout": "0,1,2",
+  "seed": 2,
+  "steps": 1953,
+  "lr": 0.004
  },
  {
   "run-id": "main_D4_s3",
   "layout": "0,1,2,3",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D2_s3",
   "layout": "0,1",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_S2_s3",
   "layout": "0,1,0,1",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_U4_s3",
   "layout": "0,0,0,0",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D1_s3",
   "layout": "0",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_N4a_s3",
   "layout": "0,1,2,3",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001,
+  "lr": 0.002,
   "width": 138
  },
  {
@@ -207,7 +249,7 @@
   "layout": "0,1,2,3",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001,
+  "lr": 0.002,
   "width": 102
  },
  {
@@ -215,91 +257,133 @@
   "layout": "0,1,1,2",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D3_s3",
   "layout": "0,1,2",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_ABBB_s3",
   "layout": "0,1,1,1",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_LR4_s3",
   "layout": "0,1,2,3",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001,
+  "lr": 0.002,
   "rank": 64
+ },
+ {
+  "run-id": "main_D2h_s3",
+  "layout": "0,1",
+  "seed": 3,
+  "steps": 1953,
+  "lr": 0.004
+ },
+ {
+  "run-id": "main_D1h_s3",
+  "layout": "0",
+  "seed": 3,
+  "steps": 1953,
+  "lr": 0.004
+ },
+ {
+  "run-id": "main_D3h_s3",
+  "layout": "0,1,2",
+  "seed": 3,
+  "steps": 1953,
+  "lr": 0.004
  },
  {
   "run-id": "main_D2x2_s1",
   "layout": "0,1",
   "seed": 1,
   "steps": 3906,
-  "lr": 0.001
+  "lr": 0.002
+ },
+ {
+  "run-id": "main_D2x2h_s1",
+  "layout": "0,1",
+  "seed": 1,
+  "steps": 3906,
+  "lr": 0.004
  },
  {
   "run-id": "main_U6_s1",
   "layout": "0,0,0,0,0,0",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_S2T3_s1",
   "layout": "0,1,0,1,0,1",
   "seed": 1,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D2x2_s2",
   "layout": "0,1",
   "seed": 2,
   "steps": 3906,
-  "lr": 0.001
+  "lr": 0.002
+ },
+ {
+  "run-id": "main_D2x2h_s2",
+  "layout": "0,1",
+  "seed": 2,
+  "steps": 3906,
+  "lr": 0.004
  },
  {
   "run-id": "main_U6_s2",
   "layout": "0,0,0,0,0,0",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_S2T3_s2",
   "layout": "0,1,0,1,0,1",
   "seed": 2,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_D2x2_s3",
   "layout": "0,1",
   "seed": 3,
   "steps": 3906,
-  "lr": 0.001
+  "lr": 0.002
+ },
+ {
+  "run-id": "main_D2x2h_s3",
+  "layout": "0,1",
+  "seed": 3,
+  "steps": 3906,
+  "lr": 0.004
  },
  {
   "run-id": "main_U6_s3",
   "layout": "0,0,0,0,0,0",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  },
  {
   "run-id": "main_S2T3_s3",
   "layout": "0,1,0,1,0,1",
   "seed": 3,
   "steps": 1953,
-  "lr": 0.001
+  "lr": 0.002
  }
 ]
