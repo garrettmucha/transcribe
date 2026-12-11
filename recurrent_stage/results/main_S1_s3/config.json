@@ -1,0 +1,23 @@
+{
+ "run_id": "main_S1_s3",
+ "layout": "0,1,1,2",
+ "width": 192,
+ "heads": 3,
+ "rank": 0,
+ "step_emb": false,
+ "seed": 3,
+ "steps": 1953,
+ "batch": 16,
+ "lr": 0.002,
+ "wd": 0.01,
+ "warmup": 100,
+ "eval_every": 250,
+ "dev_n": 1024,
+ "data": "/tmp/claude-0/s/127236690702/scratchpad/prepared",
+ "out": "results",
+ "threads": 2,
+ "n_coeff": 1525056,
+ "block_calls": 4,
+ "torch": "2.7.1+cu126",
+ "targets_per_step": 1536
+}
