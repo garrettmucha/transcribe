@@ -83,3 +83,10 @@ and dense arms prefer clearly different rates, in which case each family gets it
    D2x2h) and **the better of the two rates per control is the one the looped arms must beat**
    (this favours the controls). Narrow/low-rank 4-call controls stay at 2e-3 only.
 2. The LR grid was not extended above 4e-3 for D2 (budget); D2's optimum may be higher still.
+3. 2026-12-11, after reading dev NLL of the 42 core 3M-target runs (test untouched). At 3M targets
+   the screen is in a data-limited regime: D4 beats a single block (D1h) by only ~0.07-0.10 nat,
+   and D2 trained on 2x the tokens (D2x2, seed 1) beats D4 by 0.19 nat. Capacity is barely binding,
+   so equal-coefficient comparisons are weakly informative. Added stage (handoff B4): 12.0M targets
+   (7,812 steps), seeds 1 then 2, arms D4, U4, S2 at 2e-3; D2h, D1h at 4e-3; D2 at 2e-3
+   (run ids `long_*`). Same decision rule; LRs carried over from the 1M screen, not re-tuned
+   for the longer schedule (limitation). Queued after the extra-compute arms.
