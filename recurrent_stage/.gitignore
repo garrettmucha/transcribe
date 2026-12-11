@@ -1,4 +1,4 @@
 checkpoint_latest.pt*
-results/lr_*/final_fp16.npz
+results/*/final_fp16.npz
 __pycache__/
 *.tmp
