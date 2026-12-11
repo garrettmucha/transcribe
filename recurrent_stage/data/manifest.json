@@ -1,0 +1,27 @@
+{
+ "ctx": 96,
+ "vocab": 1024,
+ "source": "s3.amazonaws.com/fast-ai-nlp/wikitext-103.tgz",
+ "train_csv_articles_total": 29539,
+ "train": {
+  "articles": 2504,
+  "windows": 178610,
+  "targets": 17146560,
+  "chars": 45017964,
+  "sha256": "eeb6f1136312e53068a7144ab4d3e442995c12c6dd5045c1a31f94c853cad96d"
+ },
+ "dev": {
+  "articles": 300,
+  "windows": 20389,
+  "targets": 1957344,
+  "chars": 5130650,
+  "sha256": "2c4040e05685a69b6f4dae6106806228277d78e375dc0c7055140e0b644e6fd6"
+ },
+ "test": {
+  "articles": 56,
+  "windows": 4507,
+  "targets": 432672,
+  "chars": 1140678,
+  "sha256": "80b4956966d307889e2eea86c4316fbe9451e514a2159857606dc0b17b6a688b"
+ }
+}
