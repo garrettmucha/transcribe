@@ -90,3 +90,9 @@ and dense arms prefer clearly different rates, in which case each family gets it
    (7,812 steps), seeds 1 then 2, arms D4, U4, S2 at 2e-3; D2h, D1h at 4e-3; D2 at 2e-3
    (run ids `long_*`). Same decision rule; LRs carried over from the 1M screen, not re-tuned
    for the longer schedule (limitation). Queued after the extra-compute arms.
+4. 2026-12-11, after the locked test scoring of `main_*` and `long_*` (so this stage is exploratory:
+   the decision to run it was made with test results known). At the user's request to train
+   longer: 48.0M targets (31,250 steps), seed 1 only, arms D4, S2, D2, U4 at 2e-3; D1 at 2e-3 and
+   4e-3 (run ids `xl_*`). Training set enlarged to the first ~135 MB of train.csv (same tokenizer,
+   identical dev/test windows, verified by SHA) so that 48M targets is ~1 pass rather than ~3.
+   Because the training pool differs, `xl_*` is not a pure continuation of the `long_*` curve.

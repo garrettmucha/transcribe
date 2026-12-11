@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--train-bytes", type=int, default=45_000_000)
     ap.add_argument("--dev-articles", type=int, default=300)
+    ap.add_argument("--tokenizer", default="", help="reuse a saved tokenizer.json instead of training one")
     a = ap.parse_args()
     src, out = Path(a.src), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -52,12 +53,15 @@ def main():
             break
     del all_train
     test_arts = list(articles(src / "test.csv"))
-    tok = Tokenizer(models.BPE(unk_token=None))
-    tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
-    tok.decoder = decoders.ByteLevel()
-    tr = trainers.BpeTrainer(vocab_size=1024, initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
-                             special_tokens=[], show_progress=False)
-    tok.train_from_iterator(train_arts[:4000], tr)
+    if a.tokenizer:
+        tok = Tokenizer.from_file(a.tokenizer)
+    else:
+      tok = Tokenizer(models.BPE(unk_token=None))
+      tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
+      tok.decoder = decoders.ByteLevel()
+      tr = trainers.BpeTrainer(vocab_size=1024, initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+                               special_tokens=[], show_progress=False)
+      tok.train_from_iterator(train_arts[:4000], tr)
     assert tok.get_vocab_size() == 1024, tok.get_vocab_size()
     tok.save(str(out / "tokenizer.json"))
     man = {"ctx": CTX, "vocab": 1024, "source": "s3.amazonaws.com/fast-ai-nlp/wikitext-103.tgz",

@@ -1,0 +1,50 @@
+[
+ {
+  "run-id": "xl_D4_s1",
+  "layout": "0,1,2,3",
+  "seed": 1,
+  "steps": 31250,
+  "lr": 0.002,
+  "eval-every": 625
+ },
+ {
+  "run-id": "xl_S2_s1",
+  "layout": "0,1,0,1",
+  "seed": 1,
+  "steps": 31250,
+  "lr": 0.002,
+  "eval-every": 625
+ },
+ {
+  "run-id": "xl_D2_s1",
+  "layout": "0,1",
+  "seed": 1,
+  "steps": 31250,
+  "lr": 0.002,
+  "eval-every": 625
+ },
+ {
+  "run-id": "xl_U4_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 31250,
+  "lr": 0.002,
+  "eval-every": 625
+ },
+ {
+  "run-id": "xl_D1h_s1",
+  "layout": "0",
+  "seed": 1,
+  "steps": 31250,
+  "lr": 0.004,
+  "eval-every": 625
+ },
+ {
+  "run-id": "xl_D1_s1",
+  "layout": "0",
+  "seed": 1,
+  "steps": 31250,
+  "lr": 0.002,
+  "eval-every": 625
+ }
+]
