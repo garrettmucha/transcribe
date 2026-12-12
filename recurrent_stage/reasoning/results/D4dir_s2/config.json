@@ -1,0 +1,26 @@
+{
+ "run_id": "D4dir_s2",
+ "out": "results",
+ "mode": "direct",
+ "width": 64,
+ "heads": 2,
+ "blocks": 4,
+ "passes": "fixed:4",
+ "extra_eval": "",
+ "kmax": 8,
+ "seed": 2,
+ "steps": 12000,
+ "batch": 128,
+ "lr": 0.002,
+ "warmup": 200,
+ "eval_every": 500,
+ "threads": 1,
+ "n_coeff": 204992,
+ "task": {
+  "alphabet": 60,
+  "nodes": 20,
+  "vocab": 62,
+  "ctx": 40,
+  "ktest": 16
+ }
+}
