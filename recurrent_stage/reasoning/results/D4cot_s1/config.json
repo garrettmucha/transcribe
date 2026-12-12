@@ -1,0 +1,26 @@
+{
+ "run_id": "D4cot_s1",
+ "out": "results",
+ "mode": "cot",
+ "width": 64,
+ "heads": 2,
+ "blocks": 4,
+ "passes": "fixed:4",
+ "extra_eval": "",
+ "kmax": 8,
+ "seed": 1,
+ "steps": 3000,
+ "batch": 128,
+ "lr": 0.002,
+ "warmup": 200,
+ "eval_every": 500,
+ "threads": 1,
+ "n_coeff": 204992,
+ "task": {
+  "alphabet": 60,
+  "nodes": 20,
+  "vocab": 62,
+  "ctx": 40,
+  "ktest": 16
+ }
+}
