@@ -28,6 +28,12 @@ def main():
     ap.add_argument("--heads", type=int, default=3)
     ap.add_argument("--rank", type=int, default=0)
     ap.add_argument("--step-emb", action="store_true")
+    ap.add_argument("--per-call-norm", action="store_true")
+    ap.add_argument("--gate", action="store_true")
+    ap.add_argument("--reinject", action="store_true")
+    ap.add_argument("--emb-rank", type=int, default=0)
+    ap.add_argument("--teacher", default="", help="run dir of a frozen teacher for KD")
+    ap.add_argument("--kd-w", type=float, default=0.8, help="loss = kd_w*KL(teacher||student) + (1-kd_w)*CE")
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--steps", type=int, required=True)
     ap.add_argument("--batch", type=int, default=16)
@@ -50,12 +56,18 @@ def main():
     dev = np.load(data / "dev_windows.npy")
     dev_small = dev[:: max(1, len(dev) // a.dev_n)][: a.dev_n]
     torch.manual_seed(a.seed)
-    model = LoopGPT(a.layout, a.width, a.heads, rank=a.rank, step_emb=a.step_emb)
+    model = LoopGPT(a.layout, a.width, a.heads, rank=a.rank, step_emb=a.step_emb, per_call_norm=a.per_call_norm,
+                    gate=a.gate, reinject=a.reinject, emb_rank=a.emb_rank)
     decay = [p for n, p in model.named_parameters() if p.ndim >= 2 and n != "step"]
     nodecay = [p for n, p in model.named_parameters() if p.ndim < 2 or n == "step"]
+    teacher = None
+    if a.teacher:
+        from evaluate import load
+        teacher, tcfg, tsha = load(Path(a.teacher))
+        for p in teacher.parameters(): p.requires_grad_(False)
     opt = torch.optim.AdamW([{"params": decay, "weight_decay": a.wd},
                              {"params": nodecay, "weight_decay": 0.0}], lr=a.lr, betas=(0.9, 0.95))
-    cfg = vars(a) | {"n_coeff": model.n_coeff(), "block_calls": model.calls(),
+    cfg = vars(a) | {"teacher_sha256": tsha if teacher is not None else None, "n_coeff": model.n_coeff(), "block_calls": model.calls(),
                      "torch": torch.__version__, "targets_per_step": a.batch * 96}
     step, cpu0, wall_prev = 0, 0.0, 0.0
     ck = rd / "checkpoint_latest.pt"
@@ -77,7 +89,13 @@ def main():
         for g in opt.param_groups: g["lr"] = lr_at(step)
         idx = np.sort(batch_idx(a.seed, step, len(train), a.batch))
         x = torch.from_numpy(train[idx].astype(np.int64))
-        loss = F.cross_entropy(model(x[:, :-1]).transpose(1, 2), x[:, 1:])
+        lg = model(x[:, :-1])
+        loss = F.cross_entropy(lg.transpose(1, 2), x[:, 1:])
+        if teacher is not None:
+            with torch.no_grad():
+                tl = F.log_softmax(teacher(x[:, :-1]), -1)
+            kl = (tl.exp() * (tl - F.log_softmax(lg, -1))).sum(-1).mean()
+            loss = a.kd_w * kl + (1 - a.kd_w) * loss
         if not torch.isfinite(loss):
             json.dump({"step": step, "status": "nonfinite"}, log); log.close(); raise SystemExit("nonfinite loss")
         opt.zero_grad(set_to_none=True); loss.backward()

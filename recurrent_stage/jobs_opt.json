@@ -1,0 +1,78 @@
+[
+ {
+  "run-id": "opt_kd_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.002,
+  "eval-every": 651,
+  "teacher": "results/long_D4_s1"
+ },
+ {
+  "run-id": "opt_all_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.002,
+  "eval-every": 651,
+  "step-emb": true,
+  "per-call-norm": true,
+  "gate": true,
+  "reinject": true
+ },
+ {
+  "run-id": "opt_lr3_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.003,
+  "eval-every": 651
+ },
+ {
+  "run-id": "opt_pcn_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.002,
+  "eval-every": 651,
+  "per-call-norm": true
+ },
+ {
+  "run-id": "opt_fe_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.002,
+  "eval-every": 651,
+  "width": 208,
+  "heads": 4,
+  "emb-rank": 96
+ },
+ {
+  "run-id": "opt_step_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.002,
+  "eval-every": 651,
+  "step-emb": true
+ },
+ {
+  "run-id": "opt_gate_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.002,
+  "eval-every": 651,
+  "gate": true,
+  "reinject": true
+ },
+ {
+  "run-id": "opt_lr1_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.001,
+  "eval-every": 651
+ }
+]

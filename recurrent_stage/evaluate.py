@@ -11,12 +11,14 @@ from train import nll_per_window
 
 def load(rd):
     c = json.loads((rd / "config.json").read_text())
-    m = LoopGPT(c["layout"], c["width"], c["heads"], rank=c["rank"], step_emb=c["step_emb"])
+    m = LoopGPT(c["layout"], c["width"], c["heads"], rank=c["rank"], step_emb=c["step_emb"],
+                per_call_norm=c.get("per_call_norm", False), gate=c.get("gate", False),
+                reinject=c.get("reinject", False), emb_rank=c.get("emb_rank", 0))
     raw = (rd / "final_fp16.npz").read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
     assert sha == json.loads((rd / "metrics.json").read_text())["weights_sha256"]
     z = np.load(rd / "final_fp16.npz")
-    m.load_state_dict({k: torch.from_numpy(z[k].astype(np.float32)) for k in z.files}, strict=False)
+    m.load_state_dict({k: torch.from_numpy(z[k].astype(np.float32)) for k in z.files}, strict=True)
     return m.eval(), c, sha
 
 def boot_upper(d, art, n=2000, seed=12345):
@@ -32,6 +34,7 @@ def main():
     ap.add_argument("--results", default="results")
     ap.add_argument("--prefix", default="main_")
     ap.add_argument("--max-windows", type=int, default=0)
+    ap.add_argument("--ref", default="", help="reference run-id template, e.g. xl_D4_s{seed}; default <prefix>D4_s<seed>")
     a = ap.parse_args()
     torch.set_num_threads(4)
     res = Path(a.results); tag = a.prefix + a.split; outp = res / f"eval_{tag}.json"
@@ -50,7 +53,9 @@ def main():
                      "ppl": float(np.exp(losses[rd.name].mean()))})
         print(rows[-1]["run_id"], rows[-1]["nll"], flush=True)
     for r in rows:
-        ref = f"{a.prefix}D4_s{r['seed']}"
+        ref = a.ref.format(seed=r["seed"]) if a.ref else f"{a.prefix}D4_s{r['seed']}"
+        if ref not in losses and (res / ref / "metrics.json").exists():
+            losses[ref] = nll_per_window(load(res / ref)[0], W)
         if ref in losses:
             d = losses[r["run_id"]] - losses[ref]
             r["dnll_vs_D4"] = float(d.mean()); r["dppl_pct"] = float(100 * np.expm1(d.mean()))

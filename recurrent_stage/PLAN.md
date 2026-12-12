@@ -96,3 +96,21 @@ and dense arms prefer clearly different rates, in which case each family gets it
    4e-3 (run ids `xl_*`). Training set enlarged to the first ~135 MB of train.csv (same tokenizer,
    identical dev/test windows, verified by SHA) so that 48M targets is ~1 pass rather than ~3.
    Because the training pool differs, `xl_*` is not a pure continuation of the `long_*` curve.
+5. 2026-12-12, at the user's request to optimise the one-block x4 looped model (U4). Exploratory
+   (test results of earlier stages are known). Screen at 12.0M targets, seed 1, original training
+   pool, so `long_U4_s1` (dev NLL 3.3131 on 8,192 windows) and `long_D4_s1` (3.1607) are the
+   baselines. Every variant keeps layout 0,0,0,0 (4 block calls) and stays within the 3x structural
+   cap (<= 655,936 unique coefficients); all added scalars/vectors are counted. Variants
+   (run ids `opt_<name>_s1`), one change each versus U4 unless stated:
+   - `step`: per-call additive step embedding (+768).
+   - `pcn`: per-call LayerNorm gains replacing the block's own two (+1,152).
+   - `gate`: per-call scalar residual gate (init 1) + per-call scalar reinjection of h0 (init 0) (+8).
+   - `all`: step + pcn + gate together.
+   - `kd`: loss 0.8 KL(D4||student) + 0.2 CE, teacher `long_D4_s1` (same data/budget). Costs one
+     extra no-grad teacher forward per step.
+   - `lr3`, `lr1`: learning rate 3e-3 / 1e-3 instead of 2e-3.
+   - `fe`: factorised tied embedding (rank 96) with the saved coefficients spent on a wider block
+     (width 208, 4 heads): 638,064 coefficients. Rank-96 output head is a known risk.
+   Selection on dev only. Then: combine the changes that improve dev by >= 0.01 nat, re-check at
+   12M, and train the selected configuration at 48M on the enlarged pool for comparison with
+   `xl_U4_s1` / `xl_D4_s1` (KD teacher there: `xl_D4_s1`). Test scored once for the final runs.
