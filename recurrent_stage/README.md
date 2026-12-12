@@ -100,6 +100,24 @@ Only distillation helps. Selected configuration: U4 + distillation (weight 0.8).
 - Learned gate values (`opt_gate_s1`): alpha 0.32, 0.88, 1.95, 1.38; beta 0, 0.24, 0.25, -0.55.
   The model uses per-pass scaling when given it, with no measurable benefit.
 
+## More loops at training time — exploratory (amendment 8; `results/eval_long_Utest.json`)
+
+One block looped 4, 8, 16, 24 times; 12.0M targets, seed 1, lr 2e-3 (not re-tuned), no distillation.
+
+| loops | coeff | CPU s | dev NLL | test NLL | test PPL | dPPL% vs D4 | upper95 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 639,552 | 2,245 | 3.3131 | 3.2160 | 24.93 | +15.58 | +16.30 |
+| 8 | 639,552 | 4,545 | 3.3237 | 3.2257 | 25.17 | +16.70 | +17.54 |
+| 16 | 639,552 | 8,284 | 3.4577 | 3.3575 | 28.72 | +33.15 | +34.53 |
+| 24 | 639,552 | 12,487 | 3.5375 | 3.4319 | 30.94 | +43.44 | +45.16 |
+
+More loops did not lower perplexity: 8 is level with 4 at twice the compute, 16 and 24 are much
+worse. In the 16- and 24-loop models passes 3 onward each change the hidden state by only 5-9%
+(`rel_update_per_call` in `metrics.json`), i.e. the extra passes are close to idle. Caveats: single
+seed; the lr and init scaling were not re-tuned for deep unrolls, so part of the loss at 16-24 is
+likely optimisation; test was scored with tag `long_U` (which re-scores the frozen `long_U4` runs)
+instead of the `loops_` tag named in the amendment.
+
 ## Synthetic reasoning comparison — exploratory (`reasoning/`, `reasoning/results/table.md`)
 
 Pointer chasing: the input lists the 20 edges of a random cycle, then a start node; the answer
@@ -163,5 +181,5 @@ python evaluate.py --split dev --data <prepared> --prefix opt_ --ref "long_D4_s{
 python report_opt.py <prepared> dev test             # optimisation-stage tables
 ```
 `data/manifest.json` holds window SHA-256s; `results/final_lock.json` the frozen weight hashes.
-FP16 weights are committed for the 12 `long_*`, 6 `xl_*` and 14 `opt*` runs only (others retrain deterministically
+FP16 weights are committed for the 15 `long_*`, 6 `xl_*` and 14 `opt*` runs only (others retrain deterministically
 from seed; batch order is a pure function of seed and step).
