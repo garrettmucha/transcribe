@@ -1,0 +1,29 @@
+{
+ "note": "dev NLL (1,024 windows) vs number of block calls at inference; models were trained at 4 calls only, other depths are extrapolation",
+ "nll_by_calls": {
+  "xl_U4_s1": {
+   "1": 10.6669,
+   "2": 4.4115,
+   "3": 3.2403,
+   "4": 3.0945,
+   "5": 3.1569,
+   "6": 3.3191,
+   "8": 3.8
+  },
+  "long_U4_s1": {
+   "1": 10.2229,
+   "2": 4.5058,
+   "3": 3.4388,
+   "4": 3.3173,
+   "5": 3.3612,
+   "6": 3.4849,
+   "8": 3.8723
+  },
+  "xl_S2_s1": {
+   "2": 4.2998,
+   "4": 2.9788,
+   "6": 3.3116,
+   "8": 3.9933
+  }
+ }
+}
