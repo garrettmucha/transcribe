@@ -1,0 +1,58 @@
+[
+ {
+  "id": "L1lat_s1",
+  "a": "--mode latent --blocks 1 --passes adaptive:0 --steps 6000 --seed 1 --lr 2e-3"
+ },
+ {
+  "id": "D4dir_s1",
+  "a": "--mode direct --blocks 4 --passes fixed:4 --steps 12000 --seed 1 --lr 2e-3"
+ },
+ {
+  "id": "D4cot_s1",
+  "a": "--mode cot --blocks 4 --passes fixed:4 --steps 3000 --seed 1 --lr 2e-3"
+ },
+ {
+  "id": "L1x4cot_s1",
+  "a": "--mode cot --blocks 1 --passes fixed:4 --steps 3000 --seed 1 --lr 2e-3"
+ },
+ {
+  "id": "D8lat_s1",
+  "a": "--mode latent --blocks 8 --passes adaptive:0 --steps 12000 --seed 1 --lr 2e-3"
+ },
+ {
+  "id": "L1x4dir_s1",
+  "a": "--mode direct --blocks 1 --passes fixed:4 --extra-eval fixed:8,fixed:16 --steps 12000 --seed 1 --lr 2e-3"
+ },
+ {
+  "id": "L1wlat_s1",
+  "a": "--mode latent --blocks 1 --passes adaptive:0 --width 128 --heads 4 --steps 6000 --seed 1 --lr 2e-3"
+ },
+ {
+  "id": "L1lat_s2",
+  "a": "--mode latent --blocks 1 --passes adaptive:0 --steps 6000 --seed 2 --lr 2e-3"
+ },
+ {
+  "id": "D4dir_s2",
+  "a": "--mode direct --blocks 4 --passes fixed:4 --steps 12000 --seed 2 --lr 2e-3"
+ },
+ {
+  "id": "D4cot_s2",
+  "a": "--mode cot --blocks 4 --passes fixed:4 --steps 3000 --seed 2 --lr 2e-3"
+ },
+ {
+  "id": "L1x4cot_s2",
+  "a": "--mode cot --blocks 1 --passes fixed:4 --steps 3000 --seed 2 --lr 2e-3"
+ },
+ {
+  "id": "D8lat_s2",
+  "a": "--mode latent --blocks 8 --passes adaptive:0 --steps 12000 --seed 2 --lr 2e-3"
+ },
+ {
+  "id": "L1x4dir_s2",
+  "a": "--mode direct --blocks 1 --passes fixed:4 --extra-eval fixed:8,fixed:16 --steps 12000 --seed 2 --lr 2e-3"
+ },
+ {
+  "id": "L1wlat_s2",
+  "a": "--mode latent --blocks 1 --passes adaptive:0 --width 128 --heads 4 --steps 6000 --seed 2 --lr 2e-3"
+ }
+]

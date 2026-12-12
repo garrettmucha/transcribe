@@ -162,3 +162,34 @@ and dense arms prefer clearly different rates, in which case each family gets it
    `long_D4_s1` (3.1607). 639,552 coefficients each; compute scales with the loop count. LR is not
    re-tuned for the deeper unrolls (limitation). Run in order 8, 16, 24 on two cores; reported on
    dev, test scored once at the end with the tag `loops_`.
+9. 2026-12-12, at the user's request for a synthetic reasoning comparison (`reasoning/chain.py`).
+   Task: pointer chasing. Each example draws 20 of 60 node ids in one random cycle f; the input is
+   the 20 edges (one position per edge, shuffled, no position signal) then `Q s`; answer f^k(s).
+   Train on hops 1..8 (every example supervised at all 8), test on hops 1..16 (2,000 fresh examples,
+   chance ~5%). Modes: `direct` (K copies of s, hop j read at copy j, fixed block calls, no written
+   steps), `latent` (no extra tokens, hop j read at s after j block calls), `cot` (intermediate nodes
+   written out, greedy free-running at test).
+   Pilots (seed 0, <= 4,000 steps, recorded here because they shaped the design):
+   - First format (key and value as separate tokens, random permutation): nothing learned, and
+     models found an "answer = start node" shortcut. Changed to one cycle over a 60-id alphabet
+     with one position per edge.
+   - Supervising only the final hop: latent and direct did not learn in 3,000 steps while cot did
+     in < 500. Changed to supervising all 8 hops for every mode.
+   - Filler-token direct format: not learned; changed to copies of s.
+   - Current design, 3,000 steps, lr 2e-3: one looped block (latent) reached 100% on hops 1-16;
+     an untied 8-block model with the same per-hop readout learned hop 1 only; dense 4-block
+     direct learned nothing at lr 5e-4, 1e-3, 2e-3 or 4e-3 in 3,000-4,000 steps; dense 10-block
+     direct learned hop 1 only.
+   So the dense baselines are slow to optimise here; they get a longer budget than the looped arms.
+   Final arms, seeds 1 and 2, lr 2e-3, batch 128, width 64 (2 heads) unless stated:
+   | arm | mode | blocks | calls | steps |
+   |---|---|---:|---|---:|
+   | `D4dir` | direct | 4 | 4 | 12,000 |
+   | `L1x4dir` | direct | 1 | 4 (also scored at 8, 16) | 12,000 |
+   | `D8lat` (untied control for the loop) | latent | 8 | hop j -> j calls, cycling past 8 | 12,000 |
+   | `L1lat` (looped) | latent | 1 | hop j -> j calls | 6,000 |
+   | `L1wlat` (looped, width 128, ~D4's coefficients) | latent | 1 | hop j -> j calls | 6,000 |
+   | `D4cot` | cot | 4 | 4 | 3,000 |
+   | `L1x4cot` | cot | 1 | 4 | 3,000 |
+   No selection among arms; all are reported. A baseline that fails to learn within its budget is
+   reported as such, not as evidence it cannot represent the solution.
