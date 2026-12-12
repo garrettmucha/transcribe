@@ -31,7 +31,28 @@ ABBB: -0.009, -0.004, -0.025; S1: +0.019, -0.013, +0.011). Narrow (N4a/N4b) and 
 4-block controls were clearly worse than both looped and shallow models. A 2-block model given
 2x the tokens (D2x2, 2 seeds) beat D4 by 16-18% PPL, i.e. the 3M regime is data-limited.
 
-## Decision against the pre-registered rule
+## 48.0M training targets, seed 1 only — exploratory (`results/table_xl_test.md`)
+
+Run after the test results above were known (amendment 4), on an enlarged training pool
+(51.5M targets, same tokenizer, identical dev/test). Test, PPL vs same-run D4:
+
+| arm | unique coeff | calls | CPU s | test NLL | dPPL% vs D4 | upper95 | D4-relative gap at 12M (s1) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| D4 | 1,967,808 | 4 | 8596 | 2.7941 | 0 | — | — |
+| **S2** (looped) | 1,082,304 | 4 | 8438 | 2.8877 | +9.82 | +10.39 | +9.52 |
+| D2 | 1,082,304 | 2 | 4972 | 2.9457 | +16.37 | +17.31 | +12.25 |
+| **U4** (looped) | 639,552 | 4 | 8358 | 2.9967 | +22.46 | +23.33 | +15.58 |
+| D1 (2e-3) | 639,552 | 1 | 3462 | 3.1055 | +36.54 | +38.19 | — |
+| D1h (4e-3) | 639,552 | 1 | 3586 | 3.1136 | +37.64 | +39.42 | +25.40 |
+
+- Absolute test PPL fell for every model (D4 21.6 -> 16.3; S2 23.5 -> 17.9 vs 12M seed 1).
+- Looped minus best equal-coefficient control: S2 0.058 nat, U4 0.109 nat (12M: 0.025, 0.082).
+  The looping advantage keeps growing with training.
+- Gaps to D4 do **not** shrink with training: S2 stays ~+10% (gate still narrowly missed on the
+  upper bound); U4 and the shallow controls fall further behind as D4 uses its capacity.
+- Single seed; different training pool from the 12M stage, so the 12M->48M trend is indicative only.
+
+## Decision against the pre-registered rule (3M and 12M stages)
 
 - **H2 at 3.1x fewer coefficients (U4 vs D1): supported in both 12M seeds** (margin ~0.07-0.08
   nat), not at 3M. Only 2 seeds; the plan's standard is 3.
@@ -64,5 +85,5 @@ python evaluate.py --split dev --data <prepared> --prefix long_   # test split r
 python aggregate.py long_dev
 ```
 `data/manifest.json` holds window SHA-256s; `results/final_lock.json` the frozen weight hashes.
-FP16 weights are committed for the 12 `long_*` runs only (others retrain deterministically
+FP16 weights are committed for the 12 `long_*` and 6 `xl_*` runs only (others retrain deterministically
 from seed; batch order is a pure function of seed and step).

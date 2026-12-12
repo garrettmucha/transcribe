@@ -1,0 +1,23 @@
+{
+ "run_id": "xl_D1_s1",
+ "layout": "0",
+ "width": 192,
+ "heads": 3,
+ "rank": 0,
+ "step_emb": false,
+ "seed": 1,
+ "steps": 31250,
+ "batch": 16,
+ "lr": 0.002,
+ "wd": 0.01,
+ "warmup": 100,
+ "eval_every": 625,
+ "dev_n": 1024,
+ "data": "/tmp/claude-0/s/127236690702/scratchpad/prepared_big",
+ "out": "results",
+ "threads": 2,
+ "n_coeff": 639552,
+ "block_calls": 1,
+ "torch": "2.7.1+cu126",
+ "targets_per_step": 1536
+}
