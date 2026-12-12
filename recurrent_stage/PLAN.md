@@ -156,3 +156,9 @@ and dense arms prefer clearly different rates, in which case each family gets it
    (tags `opt_test`, `opt48_test`) for reporting only; the headline rows are the selected
    configuration and its distilled unlooped control. No further variants will be chosen from
    test numbers.
+8. 2026-12-12, at the user's question whether more loops lower perplexity further. Exploratory.
+   One block looped 8, 16 and 24 times (`long_U8_s1`, `long_U16_s1`, `long_U24_s1`): 12.0M targets,
+   seed 1, lr 2e-3, original pool, no distillation, same batches as `long_U4_s1` (dev 3.3131) and
+   `long_D4_s1` (3.1607). 639,552 coefficients each; compute scales with the loop count. LR is not
+   re-tuned for the deeper unrolls (limitation). Run in order 8, 16, 24 on two cores; reported on
+   dev, test scored once at the end with the tag `loops_`.
