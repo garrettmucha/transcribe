@@ -136,3 +136,23 @@ and dense arms prefer clearly different rates, in which case each family gets it
    - `opt_kdw10_s1`, `opt_kdw05_s1`: KD weight 1.0 / 0.5 at 12M.
    - `opt_D1hkd_s1`, `opt_D1hkd_s2`: the unlooped one-block control with the same KD, so the
      looped-vs-unlooped comparison is made with both sides distilled.
+7. 2026-12-12, after round 2 finished (all six runs exit 0), before any test scoring of `opt*` runs.
+   Dev NLL on the first 8,192 dev windows (from each run's `metrics.json`):
+
+   | run | dev NLL | comparison |
+   |---|---:|---|
+   | `opt_kd_s1` (KD 0.8) | 3.2466 | U4 3.3131 -> -0.067 |
+   | `opt_kd_s2` (KD 0.8) | 3.2572 | `long_U4_s2` 3.3152 -> -0.058 |
+   | `opt_kdw05_s1` (KD 0.5) | 3.2648 | -0.048 vs U4 |
+   | `opt_kdw10_s1` (KD 1.0) | 3.2819 | -0.031 vs U4 |
+   | `opt_D1hkd_s1` (unlooped + KD) | 3.3244 | `long_D1h_s1` 3.3908 -> -0.066 |
+   | `opt_D1hkd_s2` (unlooped + KD) | 3.3180 | `long_D1h_s2` 3.3876 -> -0.070 |
+   | `opt48_kd_s1` (KD 0.8, 48M) | 3.0501 | `xl_U4_s1` 3.0922 -> -0.042; `xl_D4_s1` 2.8820 |
+
+   KD weight 0.8 (already used for the 48M run) is the best of {0.5, 0.8, 1.0}; no re-run needed.
+   Selected configuration, fixed on dev: U4 + KD(0.8), i.e. `opt_kd_s{1,2}` at 12M and
+   `opt48_kd_s1` at 48M. Weight hashes of all `opt_*`/`opt48_*` runs are appended to
+   `results/final_lock.json` before test access. Test is then scored once for every `opt*` run
+   (tags `opt_test`, `opt48_test`) for reporting only; the headline rows are the selected
+   configuration and its distilled unlooped control. No further variants will be chosen from
+   test numbers.
