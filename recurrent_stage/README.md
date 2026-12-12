@@ -3,7 +3,8 @@
 **Status: partial.** The handoff's Phase 0 / Phase A (warm-start recurrence on teachers 901/902
 and their 8x students) was **not run**: the project archives were not reachable from this
 session. Nothing from the earlier program was reconstructed. What was run is the
-archive-independent Phase B2/B4 screen described in `PLAN.md` (protocol + 3 logged amendments).
+archive-independent Phase B2/B4 screen described in `PLAN.md` (protocol + 7 logged amendments),
+plus an exploratory optimisation of the one-block x4 looped model (section below).
 
 Not comparable to earlier project numbers: new 1024-token BPE tokenizer, fast.ai WikiText-103
 mirror, FP32 training, no quantisation. "vs D4" = same-seed dense 4-block model, same batches.
@@ -52,6 +53,53 @@ Run after the test results above were known (amendment 4), on an enlarged traini
   upper bound); U4 and the shallow controls fall further behind as D4 uses its capacity.
 - Single seed; different training pool from the 12M stage, so the 12M->48M trend is indicative only.
 
+## Optimising the one-block x4 looped model (U4) — exploratory (`results/report_opt.md`)
+
+Run after all test results above were known (amendments 5-7); variants were selected on dev only,
+hashes frozen, then test scored once. Layout stays `0,0,0,0`, all variants <= 655,936 coefficients.
+
+Screen at 12.0M targets, seed 1 (dev NLL change vs plain U4, nat; negative = better):
+
+| change | dev | test |
+|---|---:|---:|
+| **distillation from the dense D4** (0.8 KL + 0.2 CE, T=1) | **-0.065** | **-0.062** |
+| distillation weight 0.5 / 1.0 | -0.049 / -0.031 | -0.044 / -0.029 |
+| per-call LayerNorm gains | +0.001 | -0.001 |
+| per-call step embeddings | +0.002 | +0.004 |
+| step + norm gains + gates together | +0.003 | +0.007 |
+| per-call residual gate + h0 reinjection | +0.011 | +0.008 |
+| lr 3e-3 / 1e-3 (instead of 2e-3) | +0.013 / +0.063 | +0.013 / +0.061 |
+| factorised embedding (rank 96), block widened to 208 | +0.090 | +0.085 |
+
+Only distillation helps. Selected configuration: U4 + distillation (weight 0.8). Test results:
+
+| budget | model | coeff | CPU s | test NLL | PPL | dPPL% vs D4 | upper95 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 12M s1 | U4 | 639,552 | 2245 | 3.2160 | 24.93 | +15.58 | +16.30 |
+| 12M s1 | **U4 + KD** | 639,552 | 2638 | 3.1535 | 23.42 | **+8.58** | **+9.15** |
+| 12M s1 | D1h + KD (unlooped control) | 639,552 | 1375 | 3.2277 | 25.22 | +16.94 | +17.87 |
+| 12M s2 | U4 | 639,552 | 2084 | 3.2217 | 25.07 | +15.79 | +16.63 |
+| 12M s2 | **U4 + KD** | 639,552 | 2652 | 3.1633 | 23.65 | **+9.22** | **+9.81** |
+| 12M s2 | D1h + KD (unlooped control) | 639,552 | 1390 | 3.2253 | 25.16 | +16.21 | +17.06 |
+| 48M s1 | U4 | 639,552 | 8358 | 2.9967 | 20.02 | +22.46 | +23.33 |
+| 48M s1 | **U4 + KD** | 639,552 | 10271 | 2.9575 | 19.25 | +17.75 | +18.68 |
+
+- At 12M targets the distilled one-block x4 model is within 10% of its dense teacher in both
+  seeds, including the one-sided 95% upper bound, at 3.08x fewer coefficients. This is the first
+  configuration here that clears the structural gate's numbers, with these caveats: the teacher
+  is this session's from-scratch D4 (not teachers 901/902), it is undertrained at 12M, two seeds
+  (the plan asks for three), the stage is exploratory, and nothing is quantised.
+- **It does not hold at 48M**: distillation gains 0.039 nat there (0.062 / 0.058 at 12M) and the
+  gap to D4 stays at +17.75% (single seed). The gain shrinks as the training budget grows.
+- Distillation is not specific to looping: the unlooped one-block control gains the same amount
+  (0.070 / 0.065 nat). The looped-minus-unlooped margin is unchanged with both sides distilled
+  (0.074 / 0.062 nat, vs 0.082 / 0.068 without).
+- Cost: one extra no-grad D4 forward per step, +17-27% training CPU; inference is unchanged.
+- The dense D4 was not self-distilled, so "vs D4" compares a distilled student with an
+  undistilled teacher (as the handoff's gate does).
+- Learned gate values (`opt_gate_s1`): alpha 0.32, 0.88, 1.95, 1.38; beta 0, 0.24, 0.25, -0.55.
+  The model uses per-pass scaling when given it, with no measurable benefit.
+
 ## Decision against the pre-registered rule (3M and 12M stages)
 
 - **H2 at 3.1x fewer coefficients (U4 vs D1): supported in both 12M seeds** (margin ~0.07-0.08
@@ -71,7 +119,8 @@ Run after the test results above were known (amendment 4), on an enlarged traini
 - No 3-block-budget (S1/D3), narrow or low-rank controls at 12M. Extra-compute arms (U6, S2T3) are
   seed 1 only, 3M only: U6 +4.3% and S2T3 +1.7% vs D4 on test, at 1.5-1.8x D4's CPU.
 - Models remain undertrained at 12M targets; dev and test are the same corpus family as train.
-- No quantisation, no KD, no gates/reinjection, no timing benchmark, no adaptive depth.
+- No quantisation, no timing benchmark, no adaptive depth. KD and gates/reinjection were tried
+  only on U4 (section above), not on S2 or the 2-block controls; no hidden-state matching.
 - An orchestration error left the machine idle for ~100 min mid-session; no results were affected.
 
 ## Reproduce
@@ -80,10 +129,13 @@ Run after the test results above were known (amendment 4), on an enlarged traini
 pip install torch==2.7.1 numpy==2.3.5 tokenizers      # Python 3.13 was used
 python prep_data.py --src <wikitext-103 dir from s3.amazonaws.com/fast-ai-nlp/wikitext-103.tgz> --out <prepared>
 python test_model.py
-python run_queue.py jobs_lr.json <prepared> results    # then jobs_main.json, jobs_long.json
+python run_queue.py jobs_lr.json <prepared> results    # then jobs_main.json, jobs_long.json, jobs_xl.json,
+                                                       # jobs_opt.json, jobs_opt2.json (edit the prepared_big path)
 python evaluate.py --split dev --data <prepared> --prefix long_   # test split refuses to re-run
 python aggregate.py long_dev
+python evaluate.py --split dev --data <prepared> --prefix opt_ --ref "long_D4_s{seed}"
+python report_opt.py <prepared> dev test             # optimisation-stage tables
 ```
 `data/manifest.json` holds window SHA-256s; `results/final_lock.json` the frozen weight hashes.
-FP16 weights are committed for the 12 `long_*` and 6 `xl_*` runs only (others retrain deterministically
+FP16 weights are committed for the 12 `long_*`, 6 `xl_*` and 14 `opt*` runs only (others retrain deterministically
 from seed; batch order is a pure function of seed and step).

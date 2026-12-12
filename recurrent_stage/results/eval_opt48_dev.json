@@ -1,0 +1,25 @@
+{
+ "split": "dev",
+ "windows": 20389,
+ "targets": 1957344,
+ "windows_sha256": "2c4040e05685a69b6f4dae6106806228277d78e375dc0c7055140e0b644e6fd6",
+ "rows": [
+  {
+   "run_id": "opt48_kd_s1",
+   "arm": "kd",
+   "seed": 1,
+   "layout": "0,0,0,0",
+   "width": 192,
+   "rank": 0,
+   "n_coeff": 639552,
+   "block_calls": 4,
+   "steps": 31250,
+   "weights_sha256": "5682f01066d6297ba0ce21d2b6513a1495d03fe03a2bf4b7212454a6c3b0de7c",
+   "nll": 3.0480122566223145,
+   "ppl": 21.073413848876953,
+   "dnll_vs_D4": 0.16401448845863342,
+   "dppl_pct": 17.823139190673828,
+   "dppl_pct_upper95": 18.264367312208808
+  }
+ ]
+}
