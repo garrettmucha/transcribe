@@ -100,6 +100,32 @@ Only distillation helps. Selected configuration: U4 + distillation (weight 0.8).
 - Learned gate values (`opt_gate_s1`): alpha 0.32, 0.88, 1.95, 1.38; beta 0, 0.24, 0.25, -0.55.
   The model uses per-pass scaling when given it, with no measurable benefit.
 
+## Synthetic reasoning comparison — exploratory (`reasoning/`, `reasoning/results/table.md`)
+
+Pointer chasing: the input lists the 20 edges of a random cycle, then a start node; the answer
+is the node k hops on. Trained on k = 1..8 (all 8 supervised per example), tested on k = 1..16
+with 2,000 fresh examples (chance ~5%). Two seeds; width 64 unless stated. Design and the pilots
+that shaped it are in `PLAN.md` amendment 9.
+
+| model | coeff | steps | hops solved (>= 99%) | seeds |
+|---|---:|---:|---|---|
+| looped block, one call per hop, no written steps | 57,152 | 6,000 | 1-16 (all, incl. 9-16 never trained) | 2/2 |
+| dense 4-block, written steps (chain of thought) | 204,992 | 3,000 | 1-16 | 2/2 |
+| looped x4, written steps | 57,152 | 3,000 | 1-16 | 2/2 |
+| dense 4-block, direct answer | 204,992 | 12,000 | 1 only | 2/2 |
+| looped x4 fixed, direct answer | 57,152 | 12,000 | 1 only; 8 or 16 calls at test: worse | 2/2 |
+| 8 untied blocks, one block per hop | 402,112 | 12,000 | 1-2 (seed 1), 1 (seed 2) | — |
+| looped block, width 128, one call per hop | 212,608 | 6,000 | none (chance) | 0/2 |
+
+- A looped block whose number of calls scales with the problem solves every length, including
+  twice the trained length, with no written steps and the fewest coefficients.
+- Weight tying is the cause: the untied 8-block model with the identical readout learned at most
+  two hops in twice the steps. A fixed number of loops gives no benefit over the dense model.
+- Written steps solve the task for dense and looped models alike, and train fastest.
+- The width-128 looped model learned nothing on either seed: the latent-loop result is sensitive
+  to settings (same lr 2e-3, not re-tuned). Failures here mean "not learned within the budget".
+- One toy task, tiny models, two seeds; this says nothing direct about language modelling.
+
 ## Decision against the pre-registered rule (3M and 12M stages)
 
 - **H2 at 3.1x fewer coefficients (U4 vs D1): supported in both 12M seeds** (margin ~0.07-0.08
