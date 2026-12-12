@@ -1,4 +1,4 @@
-"""Run reasoning jobs, one per listed CPU core. usage: python queue.py jobs.json results 0,1"""
+"""Run reasoning jobs, one per listed CPU core. usage: python run_jobs.py jobs.json results 0,1"""
 import json, os, subprocess, sys, time
 from pathlib import Path
 jobs = json.loads(Path(sys.argv[1]).read_text()); out = Path(sys.argv[2]); cores = [int(c) for c in sys.argv[3].split(",")]
