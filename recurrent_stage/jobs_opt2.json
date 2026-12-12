@@ -1,0 +1,59 @@
+[
+ {
+  "run-id": "opt48_kd_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 31250,
+  "lr": 0.002,
+  "eval-every": 625,
+  "teacher": "results/xl_D4_s1",
+  "data": "/tmp/claude-0/s/127236690702/scratchpad/prepared_big"
+ },
+ {
+  "run-id": "opt_kd_s2",
+  "layout": "0,0,0,0",
+  "seed": 2,
+  "steps": 7812,
+  "lr": 0.002,
+  "eval-every": 651,
+  "teacher": "results/long_D4_s2"
+ },
+ {
+  "run-id": "opt_kdw10_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.002,
+  "eval-every": 651,
+  "teacher": "results/long_D4_s1",
+  "kd-w": 1.0
+ },
+ {
+  "run-id": "opt_kdw05_s1",
+  "layout": "0,0,0,0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.002,
+  "eval-every": 651,
+  "teacher": "results/long_D4_s1",
+  "kd-w": 0.5
+ },
+ {
+  "run-id": "opt_D1hkd_s1",
+  "layout": "0",
+  "seed": 1,
+  "steps": 7812,
+  "lr": 0.004,
+  "eval-every": 651,
+  "teacher": "results/long_D4_s1"
+ },
+ {
+  "run-id": "opt_D1hkd_s2",
+  "layout": "0",
+  "seed": 2,
+  "steps": 7812,
+  "lr": 0.004,
+  "eval-every": 651,
+  "teacher": "results/long_D4_s2"
+ }
+]

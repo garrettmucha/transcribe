@@ -114,3 +114,25 @@ and dense arms prefer clearly different rates, in which case each family gets it
    Selection on dev only. Then: combine the changes that improve dev by >= 0.01 nat, re-check at
    12M, and train the selected configuration at 48M on the enlarged pool for comparison with
    `xl_U4_s1` / `xl_D4_s1` (KD teacher there: `xl_D4_s1`). Test scored once for the final runs.
+6. 2026-12-12, after the amendment-5 screen (dev, 8,192 windows, 12M targets, seed 1; baseline
+   U4 3.3131, D4 3.1607):
+
+   | variant | coeff | dev NLL | vs U4 (nat) |
+   |---|---:|---:|---:|
+   | kd | 639,552 | 3.2466 | -0.067 |
+   | pcn | 640,704 | 3.3138 | +0.001 |
+   | step | 640,320 | 3.3163 | +0.003 |
+   | all | 641,480 | 3.3171 | +0.004 |
+   | gate | 639,560 | 3.3244 | +0.011 |
+   | lr3 | 639,552 | 3.3254 | +0.012 |
+   | lr1 | 639,552 | 3.3758 | +0.063 |
+   | fe | 638,064 | 3.4062 | +0.093 |
+
+   Only distillation clears the 0.01-nat bar; structural additions are noise-level, 2e-3 remains
+   the best LR, the factorised embedding hurts. Round 2 (`jobs_opt2.json`):
+   - `opt48_kd_s1`: U4 + KD (weight 0.8) at 48M on the enlarged pool, teacher `xl_D4_s1`; this is
+     the selected configuration, launched now to save wall time (KD weight not yet tuned).
+   - `opt_kd_s2`: 12M replication on seed 2 (teacher `long_D4_s2`, baseline `long_U4_s2`).
+   - `opt_kdw10_s1`, `opt_kdw05_s1`: KD weight 1.0 / 0.5 at 12M.
+   - `opt_D1hkd_s1`, `opt_D1hkd_s2`: the unlooped one-block control with the same KD, so the
+     looped-vs-unlooped comparison is made with both sides distilled.
